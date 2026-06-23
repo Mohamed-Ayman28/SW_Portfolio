@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Ayman Fekry | Software Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #60a5fa, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Back to top button visibility */
+        #back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+            transform: translateY(20px);
+        }
+        #back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        /* Dynamic Navbar states */
+        nav.nav-transparent {
+            background: transparent !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 glass nav-transparent shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 font-bold text-xl tracking-tight text-brand-600 dark:text-brand-500">
+                    MohamedAyman
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="hover:text-brand-500 font-medium transition-colors">Home</a>
+                    <a href="#about" class="hover:text-brand-500 font-medium transition-colors">About</a>
+                    <a href="#skills" class="hover:text-brand-500 font-medium transition-colors">Skills</a>
+                    <a href="#experience" class="hover:text-brand-500 font-medium transition-colors">Experience</a>
+                    <a href="#projects" class="hover:text-brand-500 font-medium transition-colors">Projects</a>
+                    <a href="#certifications" class="hover:text-brand-500 font-medium transition-colors">Certifications</a>
+                    <a href="#contact" class="hover:text-brand-500 font-medium transition-colors">Contact</a>
+                    
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                        <i id="theme-icon" class="fas fa-moon text-lg"></i>
+                    </button>
+                </div>
+                
+                <div class="md:hidden flex items-center gap-4">
+                    <button id="theme-toggle-mobile" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                        <i id="theme-icon-mobile" class="fas fa-moon"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-slate-600 dark:text-slate-300 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden glass px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <a href="#home" class="block py-2 px-3 rounded hover:bg-brand-50 dark:hover:bg-slate-800">Home</a>
+            <a href="#about" class="block py-2 px-3 rounded hover:bg-brand-50 dark:hover:bg-slate-800">About</a>
+            <a href="#skills" class="block py-2 px-3 rounded hover:bg-brand-50 dark:hover:bg-slate-800">Skills</a>
+            <a href="#experience" class="block py-2 px-3 rounded hover:bg-brand-50 dark:hover:bg-slate-800">Experience</a>
+            <a href="#projects" class="block py-2 px-3 rounded hover:bg-brand-50 dark:hover:bg-slate-800">Projects</a>
+            <a href="#certifications" class="block py-2 px-3 rounded hover:bg-brand-50 dark:hover:bg-slate-800">Certifications</a>
+            <a href="#contact" class="block py-2 px-3 rounded hover:bg-brand-50 dark:hover:bg-slate-800">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-100 dark:from-slate-950 dark:via-blue-950/10 dark:to-slate-900">
+        <!-- Particles Container -->
+        <div id="tsparticles" class="absolute inset-0 z-0 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
+            
+            <div class="space-y-6 text-center md:text-left" data-aos="fade-right">
+                <div class="inline-block px-3 py-1 text-sm font-semibold rounded-full bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-400">
+                    Available for Opportunities
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+                    Hi, I'm <br><span class="text-gradient">Mohamed Ayman Fekry</span>
+                </h1>
+                <p class="text-xl sm:text-2xl font-semibold text-slate-600 dark:text-slate-300 h-8 sm:h-auto">
+                    <span id="typed-text"></span>
+                </p>
+                <p class="text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed mx-auto md:mx-0">
+                    Specializing in engineering high-performance cross-platform mobile ecosystems and robust backend architectures. Focused on delivering production-ready applications with seamless user experiences.
+                </p>
+                
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-2">
+                    <a href="https://github.com/Mohamed-Ayman28" target="_blank" class="p-3 glass rounded-full hover:text-brand-500 transition-transform hover:-translate-y-1"><i class="fab fa-github text-xl"></i></a>
+                    <a href="https://www.linkedin.com/in/mohamed-ayman-429942290/" target="_blank" class="p-3 glass rounded-full hover:text-brand-500 transition-transform hover:-translate-y-1"><i class="fab fa-linkedin-in text-xl"></i></a>
+                    <a href="mailto:mohameda.ayman8@gmail.com" class="p-3 glass rounded-full hover:text-brand-500 transition-transform hover:-translate-y-1"><i class="far fa-envelope text-xl"></i></a>
+                </div>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-4">
+                    <a href="#projects" class="px-6 py-3 bg-brand-600 text-white rounded-xl shadow-lg hover:bg-brand-700 transition-all font-medium">View Projects</a>
+                    <a href="#" class="px-6 py-3 glass rounded-xl shadow-sm hover:bg-white/60 dark:hover:bg-slate-800 font-medium inline-flex items-center gap-2">
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex justify-center items-center" data-aos="zoom-in" data-aos-delay="200">
+                <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full p-2 bg-gradient-to-tr from-brand-500 to-cyan-400 shadow-2xl overflow-hidden group">
+                    <div class="w-full h-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex items-center justify-center">
+                        <i class="fas fa-user-tie text-8xl text-slate-400 dark:text-slate-600 group-hover:scale-105 transition-transform duration-300"></i>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold tracking-tight text-center mb-12" data-aos="fade-up">About Me & <span class="text-gradient">Education</span></h2>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-6 glass p-8 rounded-2xl shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                <h3 class="text-xl font-bold text-brand-600 dark:text-brand-400">My Engineering Philosophy</h3>
+                <p class="leading-relaxed text-slate-600 dark:text-slate-400">
+                    I am an adaptive Software EngineerResults-driven Software Engineer with 2+ years of experience in mobile and full-stack development. Specialized in Flutter, Java, Next.js,
+and Django REST API. Proven track record delivering scalable, high-performance applications using layered architecture, RESTful API
+integration, and Bloc state management. Experienced with Agile workflows, CI/CD pipelines, Docker, and Linux environments.
+                </p>
+                <p class="leading-relaxed text-slate-600 dark:text-slate-400">
+                    Beyond everyday application engineering, I enjoy exploring advanced computer science concepts like finite automata theory, structural complexity analysis, and modern DevOps automated deployments.
+                </p>
+            </div>
+            
+            <div class="glass p-8 rounded-2xl shadow-sm space-y-6" data-aos="fade-left" data-aos-delay="200">
+                <h3 class="text-xl font-bold text-brand-600 dark:text-brand-400"><i class="fas fa-graduation-cap mr-2"></i> Education</h3>
+                <div>
+                     <h5 class="font-bold text-lg">Cairo University</h5>
+                    <h4 class="font-bold text-lg">B.Sc. in Computer Science and information technology</h4>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Specialization in Software Engineering</p>
+                    <div class="mt-2 inline-block px-2 py-0.5 text-xs rounded bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400 font-semibold">
+                        Graduation: 2026
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<style>
+  /* â”€â”€ Skills Section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  .skill-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    transition: transform 0.35s cubic-bezier(.22,.68,0,1.2), box-shadow 0.35s ease;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(15,23,42,0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .dark .skill-card {
+    background: rgba(15,23,42,0.55);
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: var(--card-glow, linear-gradient(135deg, transparent, transparent));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .skill-card:hover::before {
+    opacity: 1;
+  }
+  .skill-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px -10px var(--card-shadow, rgba(99,102,241,0.3));
+  }
+  .skill-card .accent-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: var(--accent-bar);
+    opacity: 0.9;
+  }
+  .skill-icon-wrap {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .skill-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: transform 0.2s ease, background 0.2s ease;
+    cursor: default;
+  }
+  .skill-pill:hover {
+    transform: scale(1.07);
+  }
+  /* Color variants */
+  .pill-blue   { background: rgba(59,130,246,0.12); color:#93c5fd; border-color:rgba(59,130,246,0.25); }
+  .pill-cyan   { background: rgba(6,182,212,0.12);  color:#67e8f9; border-color:rgba(6,182,212,0.25); }
+  .pill-purple { background: rgba(168,85,247,0.12); color:#d8b4fe; border-color:rgba(168,85,247,0.25); }
+  .pill-green  { background: rgba(34,197,94,0.12);  color:#86efac; border-color:rgba(34,197,94,0.25); }
+  .pill-orange { background: rgba(249,115,22,0.12); color:#fdba74; border-color:rgba(249,115,22,0.25); }
+  .pill-pink   { background: rgba(236,72,153,0.12); color:#f9a8d4; border-color:rgba(236,72,153,0.25); }
+
+  /* Light-mode overrides */
+  html:not(.dark) .skill-card {
+    background: rgba(255,255,255,0.75);
+    border-color: rgba(0,0,0,0.06);
+  }
+  html:not(.dark) .pill-blue   { background:#eff6ff; color:#2563eb; border-color:#bfdbfe; }
+  html:not(.dark) .pill-cyan   { background:#ecfeff; color:#0891b2; border-color:#a5f3fc; }
+  html:not(.dark) .pill-purple { background:#faf5ff; color:#7c3aed; border-color:#ddd6fe; }
+  html:not(.dark) .pill-green  { background:#f0fdf4; color:#16a34a; border-color:#bbf7d0; }
+  html:not(.dark) .pill-orange { background:#fff7ed; color:#ea580c; border-color:#fed7aa; }
+  html:not(.dark) .pill-pink   { background:#fdf2f8; color:#db2777; border-color:#fbcfe8; }
+</style>
+
+<section id="skills" class="py-28 relative overflow-hidden">
+  <!-- Ambient background blobs -->
+  <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-blue-600/10 dark:bg-blue-600/5 blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-purple-600/10 dark:bg-purple-600/5 blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+    <!-- Section header -->
+    <div class="text-center mb-20" data-aos="fade-up">
+      <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase bg-brand-500/10 text-brand-500 dark:bg-brand-400/10 dark:text-brand-400 border border-brand-500/20 mb-5">
+        What I work with
+      </span>
+      <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+        Technical <span class="text-gradient">Skills</span>
+      </h2>
+      <p class="mt-5 text-slate-500 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
+        A full-spectrum engineer comfortable across mobile, web, cloud, and everything in between.
+      </p>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
+
+      <!-- â‘  Mobile Development -->
+      <div class="skill-card group shadow-xl" data-aos="fade-up" data-aos-delay="0"
+           style="--accent-bar:linear-gradient(90deg,#3b82f6,#6366f1);
+                  --card-glow:linear-gradient(135deg,#3b82f6,#6366f1);
+                  --card-shadow:rgba(59,130,246,0.35);">
+        <div class="accent-bar"></div>
+        <div class="flex items-center gap-4 mb-7 mt-2">
+          <div class="skill-icon-wrap" style="background:linear-gradient(135deg,rgba(59,130,246,0.2),rgba(99,102,241,0.2));">
+            <i class="fas fa-mobile-alt text-blue-400"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white leading-tight">Mobile Development</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cross-platform apps</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-pill pill-blue"><i class="fas fa-mobile-alt text-[10px]"></i>Flutter</span>
+          <span class="skill-pill pill-blue">Dart</span>
+          <span class="skill-pill pill-blue">Bloc</span>
+          <span class="skill-pill pill-blue">API Integration</span>
+          <span class="skill-pill pill-blue">Offline-First</span>
+          <span class="skill-pill pill-blue">Responsive UI</span>
+          <span class="skill-pill pill-blue">Hive</span>
+        </div>
+      </div>
+
+      <!-- â‘¡ Full-Stack Development -->
+      <div class="skill-card group shadow-xl" data-aos="fade-up" data-aos-delay="100"
+           style="--accent-bar:linear-gradient(90deg,#06b6d4,#0ea5e9);
+                  --card-glow:linear-gradient(135deg,#06b6d4,#0ea5e9);
+                  --card-shadow:rgba(6,182,212,0.35);">
+        <div class="accent-bar"></div>
+        <div class="flex items-center gap-4 mb-7 mt-2">
+          <div class="skill-icon-wrap" style="background:linear-gradient(135deg,rgba(6,182,212,0.2),rgba(14,165,233,0.2));">
+            <i class="fas fa-layer-group text-cyan-400"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white leading-tight">Full-Stack Development</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">End-to-end web systems</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-pill pill-cyan"><i class="fab fa-react text-[10px]"></i>Next.js</span>
+          <span class="skill-pill pill-cyan">Django REST</span>
+          <span class="skill-pill pill-cyan"><i class="fab fa-js text-[10px]"></i>JavaScript</span>
+          <span class="skill-pill pill-cyan">TypeScript</span>
+          <span class="skill-pill pill-cyan">Tailwind CSS</span>
+          <span class="skill-pill pill-cyan"><i class="fab fa-php text-[10px]"></i>PHP</span>
+          <span class="skill-pill pill-cyan">WPF (.NET 8)</span>
+        </div>
+      </div>
+
+      <!-- â‘¢ Programming Languages -->
+      <div class="skill-card group shadow-xl" data-aos="fade-up" data-aos-delay="200"
+           style="--accent-bar:linear-gradient(90deg,#a855f7,#8b5cf6);
+                  --card-glow:linear-gradient(135deg,#a855f7,#8b5cf6);
+                  --card-shadow:rgba(168,85,247,0.35);">
+        <div class="accent-bar"></div>
+        <div class="flex items-center gap-4 mb-7 mt-2">
+          <div class="skill-icon-wrap" style="background:linear-gradient(135deg,rgba(168,85,247,0.2),rgba(139,92,246,0.2));">
+            <i class="fas fa-code text-purple-400"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white leading-tight">Programming Languages</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Multi-paradigm proficiency</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-pill pill-purple"><i class="fab fa-java text-[10px]"></i>Java</span>
+          <span class="skill-pill pill-purple"><i class="fab fa-python text-[10px]"></i>Python</span>
+          <span class="skill-pill pill-purple">Dart</span>
+          <span class="skill-pill pill-purple">JavaScript</span>
+          <span class="skill-pill pill-purple">TypeScript</span>
+          <span class="skill-pill pill-purple">C++</span>
+          <span class="skill-pill pill-purple">SQL</span>
+          <span class="skill-pill pill-purple">PHP</span>
+          <span class="skill-pill pill-purple">HTML</span>
+          <span class="skill-pill pill-purple">CSS</span>
+        </div>
+      </div>
+
+      <!-- â‘£ Databases & Storage -->
+      <div class="skill-card group shadow-xl" data-aos="fade-up" data-aos-delay="300"
+           style="--accent-bar:linear-gradient(90deg,#22c55e,#10b981);
+                  --card-glow:linear-gradient(135deg,#22c55e,#10b981);
+                  --card-shadow:rgba(34,197,94,0.35);">
+        <div class="accent-bar"></div>
+        <div class="flex items-center gap-4 mb-7 mt-2">
+          <div class="skill-icon-wrap" style="background:linear-gradient(135deg,rgba(34,197,94,0.2),rgba(16,185,129,0.2));">
+            <i class="fas fa-database text-green-400"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white leading-tight">Databases & Storage</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Relational & NoSQL</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-pill pill-green">MySQL</span>
+          <span class="skill-pill pill-green">SQLite</span>
+          <span class="skill-pill pill-green"><i class="fas fa-fire text-[10px]"></i>Firebase</span>
+          <span class="skill-pill pill-green">Supabase</span>
+          <span class="skill-pill pill-green">Entity Framework Core</span>
+          <span class="skill-pill pill-green">Hive</span>
+        </div>
+      </div>
+
+      <!-- â‘¤ DevOps & Tools -->
+      <div class="skill-card group shadow-xl" data-aos="fade-up" data-aos-delay="400"
+           style="--accent-bar:linear-gradient(90deg,#f97316,#ef4444);
+                  --card-glow:linear-gradient(135deg,#f97316,#ef4444);
+                  --card-shadow:rgba(249,115,22,0.35);">
+        <div class="accent-bar"></div>
+        <div class="flex items-center gap-4 mb-7 mt-2">
+          <div class="skill-icon-wrap" style="background:linear-gradient(135deg,rgba(249,115,22,0.2),rgba(239,68,68,0.2));">
+            <i class="fas fa-server text-orange-400"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white leading-tight">DevOps & Tools</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">CI/CD & infrastructure</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-pill pill-orange"><i class="fab fa-git-alt text-[10px]"></i>Git</span>
+          <span class="skill-pill pill-orange"><i class="fab fa-docker text-[10px]"></i>Docker</span>
+          <span class="skill-pill pill-orange">Podman</span>
+          <span class="skill-pill pill-orange">OpenShift</span>
+          <span class="skill-pill pill-orange"><i class="fab fa-linux text-[10px]"></i>Linux</span>
+          <span class="skill-pill pill-orange">Postman</span>
+          <span class="skill-pill pill-orange">CI/CD</span>
+        </div>
+      </div>
+
+      <!-- â‘¥ Software Engineering -->
+      <div class="skill-card group shadow-xl" data-aos="fade-up" data-aos-delay="500"
+           style="--accent-bar:linear-gradient(90deg,#ec4899,#f43f5e);
+                  --card-glow:linear-gradient(135deg,#ec4899,#f43f5e);
+                  --card-shadow:rgba(236,72,153,0.35);">
+        <div class="accent-bar"></div>
+        <div class="flex items-center gap-4 mb-7 mt-2">
+          <div class="skill-icon-wrap" style="background:linear-gradient(135deg,rgba(236,72,153,0.2),rgba(244,63,94,0.2));">
+            <i class="fas fa-sitemap text-pink-400"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white leading-tight">Software Engineering</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Architecture & best practices</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-pill pill-pink">OOP</span>
+          <span class="skill-pill pill-pink">SDLC</span>
+          <span class="skill-pill pill-pink">Agile</span>
+          <span class="skill-pill pill-pink">System Design</span>
+          <span class="skill-pill pill-pink">MVC</span>
+          <span class="skill-pill pill-pink">MVVM</span>
+          <span class="skill-pill pill-pink">Layered Architecture</span>
+          <span class="skill-pill pill-pink">Design Patterns</span>
+          <span class="skill-pill pill-pink">REST APIs</span>
+          <span class="skill-pill pill-pink">JUnit</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+    <section id="experience" class="py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase bg-brand-500/10 text-brand-500 dark:bg-brand-400/10 dark:text-brand-400 border border-brand-500/20 mb-5">Career</span>
+            <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Professional <span class="text-gradient">Experience</span></h2>
+        </div>
+
+        <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-4 md:ml-36 space-y-12">
+
+            <!-- ── Entry 1: DEPI ── -->
+            <div class="relative pl-8" data-aos="fade-up">
+                <div class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-brand-500 border-4 border-slate-50 dark:border-slate-950 shadow-md shadow-brand-500/30"></div>
+                <!-- Date label (desktop) -->
+                <div class="absolute left-[-168px] top-1 hidden md:flex flex-col items-end gap-1 w-36">
+                    <span class="text-xs font-bold text-brand-500 dark:text-brand-400 uppercase tracking-wider">Jun 2025</span>
+                    <span class="text-[10px] text-slate-400">– Dec 2025</span>
+                </div>
+                <div class="glass p-7 rounded-2xl shadow-lg border border-slate-200/50 dark:border-slate-800 hover:-translate-y-1 transition-all duration-300">
+                    <!-- Mobile date -->
+                    <span class="md:hidden inline-block text-xs font-bold text-brand-500 uppercase tracking-wider mb-2">Jun 2025 – Dec 2025</span>
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-1">
+                        <h3 class="text-xl font-extrabold text-slate-800 dark:text-white">Cross-Platform Mobile App Developer</h3>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 shrink-0">
+                            <i class="fas fa-building text-[9px]"></i> Pioneers of Digital Egypt Initiative
+                        </span>
+                    </div>
+                    <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        <li class="flex gap-2.5">
+                            <i class="fas fa-chevron-right text-brand-500 mt-0.5 text-[10px] shrink-0"></i>
+                            <span>Designed and developed Flutter/Dart mobile apps with layered architecture (Data, Domain, Presentation) across 3+ production features, ensuring long-term extensibility.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <i class="fas fa-chevron-right text-brand-500 mt-0.5 text-[10px] shrink-0"></i>
+                            <span>Integrated <strong class="text-slate-700 dark:text-slate-300">10+ RESTful APIs</strong> with JSON parsing and error handling, reducing API response handling time by <strong class="text-brand-600 dark:text-brand-400">30%</strong>.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <i class="fas fa-chevron-right text-brand-500 mt-0.5 text-[10px] shrink-0"></i>
+                            <span>Implemented Bloc state management across <strong class="text-slate-700 dark:text-slate-300">15+ screens</strong>, reducing UI-related bugs and improving code consistency.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <i class="fas fa-chevron-right text-brand-500 mt-0.5 text-[10px] shrink-0"></i>
+                            <span>Conducted code reviews and applied CI/CD best practices to streamline development, testing, and deployment workflows.</span>
+                        </li>
+                    </ul>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Flutter</span>
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Dart</span>
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Bloc</span>
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">REST APIs</span>
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">CI/CD</span>
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Layered Architecture</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Entry 2: Freelance ── -->
+            <div class="relative pl-8" data-aos="fade-up">
+                <div class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-teal-500 border-4 border-slate-50 dark:border-slate-950 shadow-md shadow-teal-500/30"></div>
+                <!-- Date label (desktop) -->
+                <div class="absolute left-[-168px] top-1 hidden md:flex flex-col items-end gap-1 w-36">
+                    <span class="text-xs font-bold text-teal-500 dark:text-teal-400 uppercase tracking-wider">Jul 2024</span>
+                    <span class="text-[10px] text-slate-400">– Present</span>
+                </div>
+                <div class="glass p-7 rounded-2xl shadow-lg border border-slate-200/50 dark:border-slate-800 hover:-translate-y-1 transition-all duration-300">
+                    <!-- Mobile date -->
+                    <span class="md:hidden inline-block text-xs font-bold text-teal-500 uppercase tracking-wider mb-2">Jul 2024 – Present</span>
+                    <div class="flex flex-wrap items-start justify-between gap-3 mb-1">
+                        <h3 class="text-xl font-extrabold text-slate-800 dark:text-white">Freelance Software Developer</h3>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 shrink-0">
+                            <i class="fas fa-laptop text-[9px]"></i> Self-Employed
+                        </span>
+                    </div>
+                    <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        <li class="flex gap-2.5">
+                            <i class="fas fa-chevron-right text-teal-500 mt-0.5 text-[10px] shrink-0"></i>
+                            <span>Delivered <strong class="text-slate-700 dark:text-slate-300">5+ desktop, web, and mobile applications</strong> using Flutter, Next.js, Django REST API, and Electron with <strong class="text-teal-600 dark:text-teal-400">95% on-time delivery</strong>.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <i class="fas fa-chevron-right text-teal-500 mt-0.5 text-[10px] shrink-0"></i>
+                            <span>Designed scalable solutions using modular MVC/MVVM architectures, integrating third-party APIs, cloud services, and local databases.</span>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <i class="fas fa-chevron-right text-teal-500 mt-0.5 text-[10px] shrink-0"></i>
+                            <span>Managed complete SDLC: requirements analysis, system design, development, testing, deployment, and post-launch support.</span>
+                        </li>
+                    </ul>
+                    <div class="mt-5 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Flutter</span>
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Next.js</span>
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Django REST</span>
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Electron</span>
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">MVC / MVVM</span>
+                        <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">SDLC</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <section id="projects" class="py-24 bg-slate-100/50 dark:bg-slate-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase bg-brand-500/10 text-brand-500 dark:bg-brand-400/10 dark:text-brand-400 border border-brand-500/20 mb-5">My Work</span>
+                <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Featured <span class="text-gradient">Projects</span></h2>
+                <p class="mt-4 text-slate-500 dark:text-slate-400 max-w-xl mx-auto">Click any screenshot to view full-size. Scroll horizontally to explore all screens.</p>
+            </div>
+
+            <div class="space-y-10">
+
+                <!-- â• â•  Project 1: Medify â• â•  -->
+                <div class="glass rounded-3xl overflow-hidden border border-slate-200/50 dark:border-slate-800 shadow-xl" data-aos="fade-up">
+                    <div class="flex flex-col lg:flex-row">
+                        <!-- Info panel -->
+                        <div class="lg:w-72 shrink-0 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200/50 dark:border-slate-800">
+                            <div>
+                                <span class="inline-block mb-4 px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-brand-500/10 text-brand-500 dark:text-brand-400 border border-brand-500/20">SaaS Platform</span>
+                                <h3 class="text-2xl font-extrabold mb-3 text-slate-800 dark:text-white">Medify Builder</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-5">A high-end SaaS medical builder workspace for clinics, hospitals, and pharmacies â€” built with Next.js and Django REST Framework.</p>
+                                <div class="flex flex-wrap gap-1.5 mb-6">
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Next.js</span>
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Django REST</span>
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">PostgreSQL</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <a href="https://github.com/fadymilad1/gp" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 font-semibold inline-flex items-center gap-1.5 hover:underline"><i class="fab fa-github"></i> Repository</a>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/10 text-amber-600 dark:text-amber-400 border border-amber-400/20">
+                                    <i class="fas fa-code-branch text-[9px]"></i> Collaborator
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Photo strip -->
+                        <div class="relative flex-1 overflow-hidden group/strip">
+                            <div class="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide gap-2 p-4 h-72" id="strip-medify">
+                                <img loading="lazy" src="assets/projects/Medify/1.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',0)" alt="Medify 1">
+                                <img loading="lazy" src="assets/projects/Medify/2.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',1)" alt="Medify 2">
+                                <img loading="lazy" src="assets/projects/Medify/3.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',2)" alt="Medify 3">
+                                <img loading="lazy" src="assets/projects/Medify/4.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',3)" alt="Medify 4">
+                                <img loading="lazy" src="assets/projects/Medify/5.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',4)" alt="Medify 5">
+                                <img loading="lazy" src="assets/projects/Medify/6.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',5)" alt="Medify 6">
+                                <img loading="lazy" src="assets/projects/Medify/7.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',6)" alt="Medify 7">
+                                <img loading="lazy" src="assets/projects/Medify/8.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',7)" alt="Medify 8">
+                                <img loading="lazy" src="assets/projects/Medify/9.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',8)" alt="Medify 9">
+                                <img loading="lazy" src="assets/projects/Medify/10.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',9)" alt="Medify 10">
+                                <img loading="lazy" src="assets/projects/Medify/11.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',10)" alt="Medify 11">
+                                <img loading="lazy" src="assets/projects/Medify/12.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',11)" alt="Medify 12">
+                                <img loading="lazy" src="assets/projects/Medify/13.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',12)" alt="Medify 13">
+                                <img loading="lazy" src="assets/projects/Medify/14.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',13)" alt="Medify 14">
+                                <img loading="lazy" src="assets/projects/Medify/15.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',14)" alt="Medify 15">
+                                <img loading="lazy" src="assets/projects/Medify/16.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',15)" alt="Medify 16">
+                                <img loading="lazy" src="assets/projects/Medify/17.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',16)" alt="Medify 17">
+                                <img loading="lazy" src="assets/projects/Medify/18.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',17)" alt="Medify 18">
+                                <img loading="lazy" src="assets/projects/Medify/19.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',18)" alt="Medify 19">
+                                <img loading="lazy" src="assets/projects/Medify/20.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',19)" alt="Medify 20">
+                                <img loading="lazy" src="assets/projects/Medify/21.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',20)" alt="Medify 21">
+                                <img loading="lazy" src="assets/projects/Medify/22.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',21)" alt="Medify 22">
+                                <img loading="lazy" src="assets/projects/Medify/23.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',22)" alt="Medify 23">
+                                <img loading="lazy" src="assets/projects/Medify/24.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',23)" alt="Medify 24">
+                                <img loading="lazy" src="assets/projects/Medify/25.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',24)" alt="Medify 25">
+                                <img loading="lazy" src="assets/projects/Medify/26.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-brand-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('medify',25)" alt="Medify 26">
+                            </div>
+                            <!-- Scroll hint fade edges -->
+                            <div class="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white/30 dark:from-slate-900/40 to-transparent pointer-events-none"></div>
+                            <div class="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white/30 dark:from-slate-900/60 to-transparent pointer-events-none flex items-center justify-end pr-2">
+                                <span class="text-slate-400 dark:text-slate-500 opacity-70 group-hover/strip:opacity-100 transition-opacity"><i class="fas fa-chevron-right text-xs"></i></span>
+                            </div>
+                            <div class="absolute top-3 right-4 bg-slate-900/60 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                                <i class="fas fa-images text-brand-400 text-[9px]"></i> 26 photos
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- â•â• Project 2: HiddenTreasures â•â• -->
+                <div class="glass rounded-3xl overflow-hidden border border-slate-200/50 dark:border-slate-800 shadow-xl">
+                    <div class="flex flex-col lg:flex-row">
+                        <div class="lg:w-72 shrink-0 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200/50 dark:border-slate-800">
+                            <div>
+                                <span class="inline-block mb-4 px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20">Mobile App</span>
+                                <h3 class="text-2xl font-extrabold mb-3 text-slate-800 dark:text-white">HiddenTreasures</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-5">A comprehensive travel companion app integrating Google Maps and Firebase data stores for discovering hidden gems.</p>
+                                <div class="flex flex-wrap gap-1.5 mb-6">
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Flutter</span>
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Firebase</span>
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Maps API</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <a href="https://github.com/Mohamed-Ayman28/HiddenTreasures-DEPI" target="_blank" rel="noopener noreferrer" class="text-teal-600 dark:text-teal-400 font-semibold inline-flex items-center gap-1.5 hover:underline"><i class="fab fa-github"></i> Repository</a>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400/10 text-emerald-600 dark:text-emerald-400 border border-emerald-400/20">
+                                    <i class="fas fa-user text-[9px]"></i> Author
+                                </span>
+                            </div>
+                        </div>
+                        <div class="relative flex-1 overflow-hidden group/strip">
+                            <div class="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide gap-2 p-4 h-72" id="strip-hidden">
+                                <img loading="lazy" src="assets/projects/HiddenTreasures_app/1.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-teal-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('hidden',0)" alt="HiddenTreasures 1">
+                                <img loading="lazy" src="assets/projects/HiddenTreasures_app/2.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-teal-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('hidden',1)" alt="HiddenTreasures 2">
+                                <img loading="lazy" src="assets/projects/HiddenTreasures_app/3.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-teal-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('hidden',2)" alt="HiddenTreasures 3">
+                                <img loading="lazy" src="assets/projects/HiddenTreasures_app/4.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-teal-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('hidden',3)" alt="HiddenTreasures 4">
+                                <img loading="lazy" src="assets/projects/HiddenTreasures_app/5.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-teal-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('hidden',4)" alt="HiddenTreasures 5">
+                                <img loading="lazy" src="assets/projects/HiddenTreasures_app/6.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-teal-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('hidden',5)" alt="HiddenTreasures 6">
+                                <img loading="lazy" src="assets/projects/HiddenTreasures_app/7.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-teal-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('hidden',6)" alt="HiddenTreasures 7">
+                                <img loading="lazy" src="assets/projects/HiddenTreasures_app/8.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-teal-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('hidden',7)" alt="HiddenTreasures 8">
+                                <img loading="lazy" src="assets/projects/HiddenTreasures_app/9.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-teal-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('hidden',8)" alt="HiddenTreasures 9">
+                                <img loading="lazy" src="assets/projects/HiddenTreasures_app/10.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-teal-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('hidden',9)" alt="HiddenTreasures 10">
+                                <img loading="lazy" src="assets/projects/HiddenTreasures_app/11.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-teal-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('hidden',10)" alt="HiddenTreasures 11">
+                                <img loading="lazy" src="assets/projects/HiddenTreasures_app/12.png" class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-teal-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('hidden',11)" alt="HiddenTreasures 12">
+                            </div>
+                            <div class="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white/30 dark:from-slate-900/40 to-transparent pointer-events-none"></div>
+                            <div class="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white/30 dark:from-slate-900/60 to-transparent pointer-events-none flex items-center justify-end pr-2">
+                                <span class="text-slate-400 dark:text-slate-500 opacity-70 group-hover/strip:opacity-100 transition-opacity"><i class="fas fa-chevron-right text-xs"></i></span>
+                            </div>
+                            <div class="absolute top-3 right-4 bg-slate-900/60 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                                <i class="fas fa-images text-teal-400 text-[9px]"></i> 12 photos
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- â•â• Project 3: System Academy â•â• -->
+                <div class="glass rounded-3xl overflow-hidden border border-slate-200/50 dark:border-slate-800 shadow-xl">
+                    <div class="flex flex-col lg:flex-row">
+                        <div class="lg:w-72 shrink-0 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200/50 dark:border-slate-800">
+                            <div>
+                                <span class="inline-block mb-4 px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">Management System</span>
+                                <h3 class="text-2xl font-extrabold mb-3 text-slate-800 dark:text-white">System Academy</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-5">Advanced internal dashboard monitoring swimmer attendance, rosters, and coach financial structures in real time.</p>
+                                <div class="flex flex-wrap gap-1.5 mb-6">
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">WPF .NET</span>
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">SQL Server</span>
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Analytics</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <a href="https://github.com/Mohamed-Ayman28/SystemAcademy" target="_blank" rel="noopener noreferrer" class="text-cyan-600 dark:text-cyan-400 font-semibold inline-flex items-center gap-1.5 hover:underline"><i class="fab fa-github"></i> Repository</a>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-400/10 text-emerald-600 dark:text-emerald-400 border border-emerald-400/20">
+                                    <i class="fas fa-user text-[9px]"></i> Author
+                                </span>
+                            </div>
+                        </div>
+                        <div class="relative flex-1 overflow-hidden group/strip">
+                            <div class="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide gap-2 p-4 h-72" id="strip-system">
+                                <img loading="lazy" src="assets/projects/SystemAcademy/1.png"  class="h-full w-auto max-w-none rounded-xl object-cover object-top snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('system',0)" alt="SystemAcademy 1">
+                                <img loading="lazy" src="assets/projects/SystemAcademy/2.png"  class="h-full w-auto max-w-none rounded-xl object-cover object-top snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('system',1)" alt="SystemAcademy 2">
+                                <img loading="lazy" src="assets/projects/SystemAcademy/3.png"  class="h-full w-auto max-w-none rounded-xl object-cover object-top snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('system',2)" alt="SystemAcademy 3">
+                                <img loading="lazy" src="assets/projects/SystemAcademy/4.png"  class="h-full w-auto max-w-none rounded-xl object-cover object-top snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('system',3)" alt="SystemAcademy 4">
+                                <img loading="lazy" src="assets/projects/SystemAcademy/5.png"  class="h-full w-auto max-w-none rounded-xl object-cover object-top snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('system',4)" alt="SystemAcademy 5">
+                                <img loading="lazy" src="assets/projects/SystemAcademy/6.png"  class="h-full w-auto max-w-none rounded-xl object-cover object-top snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('system',5)" alt="SystemAcademy 6">
+                                <img loading="lazy" src="assets/projects/SystemAcademy/7.png"  class="h-full w-auto max-w-none rounded-xl object-cover object-top snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('system',6)" alt="SystemAcademy 7">
+                                <img loading="lazy" src="assets/projects/SystemAcademy/8.png"  class="h-full w-auto max-w-none rounded-xl object-cover object-top snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('system',7)" alt="SystemAcademy 8">
+                                <img loading="lazy" src="assets/projects/SystemAcademy/9.png"  class="h-full w-auto max-w-none rounded-xl object-cover object-top snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('system',8)" alt="SystemAcademy 9">
+                                <img loading="lazy" src="assets/projects/SystemAcademy/10.png" class="h-full w-auto max-w-none rounded-xl object-cover object-top snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('system',9)" alt="SystemAcademy 10">
+                                <img loading="lazy" src="assets/projects/SystemAcademy/11.png" class="h-full w-auto max-w-none rounded-xl object-cover object-top snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('system',10)" alt="SystemAcademy 11">
+                                <img loading="lazy" src="assets/projects/SystemAcademy/12.png" class="h-full w-auto max-w-none rounded-xl object-cover object-top snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-cyan-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('system',11)" alt="SystemAcademy 12">
+                            </div>
+                            <div class="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white/30 dark:from-slate-900/40 to-transparent pointer-events-none"></div>
+                            <div class="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white/30 dark:from-slate-900/60 to-transparent pointer-events-none flex items-center justify-end pr-2">
+                                <span class="text-slate-400 dark:text-slate-500 opacity-70 group-hover/strip:opacity-100 transition-opacity"><i class="fas fa-chevron-right text-xs"></i></span>
+                            </div>
+                            <div class="absolute top-3 right-4 bg-slate-900/60 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                                <i class="fas fa-images text-cyan-400 text-[9px]"></i> 12 photos
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- â•â• Project 4: POS â•â• -->
+                <div class="glass rounded-3xl overflow-hidden border border-slate-200/50 dark:border-slate-800 shadow-xl">
+                    <div class="flex flex-col lg:flex-row">
+                        <div class="lg:w-72 shrink-0 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200/50 dark:border-slate-800">
+                            <div>
+                                <span class="inline-block mb-4 px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">Desktop / Web</span>
+                                <h3 class="text-2xl font-extrabold mb-3 text-slate-800 dark:text-white">Point of Sale (POS)</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-5">Comprehensive POS system to streamline retail operations, manage inventory, and process transactions efficiently.</p>
+                                <div class="flex flex-wrap gap-1.5 mb-6">
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">C# / .NET</span>
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">SQL Server</span>
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">WPF</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <a href="https://github.com/AahmedEzzidin/POS-System" target="_blank" rel="noopener noreferrer" class="text-purple-600 dark:text-purple-400 font-semibold inline-flex items-center gap-1.5 hover:underline"><i class="fab fa-github"></i> Repository</a>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/10 text-amber-600 dark:text-amber-400 border border-amber-400/20">
+                                    <i class="fas fa-code-branch text-[9px]"></i> Collaborator
+                                </span>
+                            </div>
+                        </div>
+                        <div class="relative flex-1 overflow-hidden group/strip">
+                            <div class="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide gap-2 p-4 h-72" id="strip-pos">
+                                <img loading="lazy" src="assets/projects/POS/1.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-purple-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('pos',0)" alt="POS 1">
+                                <img loading="lazy" src="assets/projects/POS/2.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-purple-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('pos',1)" alt="POS 2">
+                                <img loading="lazy" src="assets/projects/POS/3.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-purple-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('pos',2)" alt="POS 3">
+                                <img loading="lazy" src="assets/projects/POS/4.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-purple-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('pos',3)" alt="POS 4">
+                                <img loading="lazy" src="assets/projects/POS/5.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-purple-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('pos',4)" alt="POS 5">
+                                <img loading="lazy" src="assets/projects/POS/6.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-purple-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('pos',5)" alt="POS 6">
+                                <img loading="lazy" src="assets/projects/POS/7.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-purple-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('pos',6)" alt="POS 7">
+                                <img loading="lazy" src="assets/projects/POS/8.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-purple-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('pos',7)" alt="POS 8">
+                                <img loading="lazy" src="assets/projects/POS/9.png"  class="h-full w-auto max-w-none rounded-xl object-cover snap-start shrink-0 cursor-pointer hover:ring-2 hover:ring-purple-400 transition-all duration-200 shadow-lg" onclick="openProjectLightbox('pos',8)" alt="POS 9">
+                            </div>
+                            <div class="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white/30 dark:from-slate-900/40 to-transparent pointer-events-none"></div>
+                            <div class="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white/30 dark:from-slate-900/60 to-transparent pointer-events-none flex items-center justify-end pr-2">
+                                <span class="text-slate-400 dark:text-slate-500 opacity-70 group-hover/strip:opacity-100 transition-opacity"><i class="fas fa-chevron-right text-xs"></i></span>
+                            </div>
+                            <div class="absolute top-3 right-4 bg-slate-900/60 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                                <i class="fas fa-images text-purple-400 text-[9px]"></i> 9 photos
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- â•â• Project 5: ML â•â• -->
+                <div class="glass rounded-3xl overflow-hidden border border-slate-200/50 dark:border-slate-800 shadow-xl">
+                    <div class="flex flex-col lg:flex-row">
+                        <div class="lg:w-72 shrink-0 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200/50 dark:border-slate-800">
+                            <div>
+                                <span class="inline-block mb-4 px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20">Machine Learning</span>
+                                <h3 class="text-2xl font-extrabold mb-3 text-slate-800 dark:text-white">Material Stream ID</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-5">Automated waste classification using ML & Computer Vision. Real-time webcam recognition with SVM/KNN models.</p>
+                                <div class="flex flex-wrap gap-1.5 mb-6">
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">Python</span>
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">OpenCV</span>
+                                    <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">SVM / KNN</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <a href="https://github.com/Mohamed-Ayman28/-Material-Stream-Identification-System-ML" target="_blank" rel="noopener noreferrer" class="text-orange-600 dark:text-orange-400 font-semibold inline-flex items-center gap-1.5 hover:underline"><i class="fab fa-github"></i> Source</a>
+                                <span class="text-blue-400 text-xs font-semibold flex items-center gap-1"><i class="fas fa-camera text-[10px]"></i> Real-Time</span>
+                            </div>
+                        </div>
+                        <!-- No photos folder for ML, show icon placeholder -->
+                        <div class="flex-1 bg-gradient-to-br from-orange-500/10 to-red-700/10 dark:from-orange-900/20 dark:to-red-900/20 flex items-center justify-center min-h-[180px] lg:min-h-0">
+                            <div class="text-center text-slate-400 dark:text-slate-600 p-8">
+                                <i class="fas fa-recycle text-6xl mb-4 opacity-40"></i>
+                                <p class="text-sm">Research Project — No UI screenshots</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ Project Lightbox ══ -->
+    <div id="proj-lightbox" class="fixed inset-0 z-[200] bg-slate-950/95 backdrop-blur-xl hidden items-center justify-center" onclick="closeProjLightbox(event)">
+        <!-- Close -->
+        <button onclick="closeProjLightboxBtn()" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors z-10">
+            <i class="fas fa-times text-base sm:text-lg"></i>
+        </button>
+        <!-- Counter -->
+        <div id="proj-counter" class="absolute top-4 sm:top-5 left-1/2 -translate-x-1/2 bg-white/10 backdrop-blur-sm text-white text-xs sm:text-sm font-bold px-3 py-1 sm:px-4 sm:py-1.5 rounded-full">1 / 1</div>
+        <!-- Prev -->
+        <button onclick="navigateProjLightbox(-1)" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors z-10">
+            <i class="fas fa-chevron-left text-base sm:text-lg"></i>
+        </button>
+        <!-- Next -->
+        <button onclick="navigateProjLightbox(1)" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors z-10">
+            <i class="fas fa-chevron-right text-base sm:text-lg"></i>
+        </button>
+        <!-- Image -->
+        <div class="max-w-6xl w-full max-h-[90vh] flex items-center justify-center px-4 sm:px-20">
+            <img id="proj-lightbox-img" src="" alt="Project Screenshot" class="max-w-full max-h-[88vh] object-contain rounded-2xl shadow-2xl ring-1 ring-white/10 select-none">
+        </div>
+    </div>
+
+
+
+    <section id="certifications" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-950">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <h2 class="text-3xl font-bold tracking-tight">Certifications & <span class="text-gradient">Training</span></h2>
+            <p class="mt-4 text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                Continuous learning and verified expertise through industry-recognized programs and specializations.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Cert 1 -->
+            <div class="glass p-5 rounded-2xl shadow-lg hover:-translate-y-2 transition-all duration-300 border border-slate-200/50 dark:border-slate-800 group cursor-pointer" onclick="openLightbox('assets/certifcates/flutter-depi.png')" data-aos="fade-up" data-aos-delay="0">
+                <div class="rounded-xl overflow-hidden mb-5 bg-slate-200 dark:bg-slate-800 aspect-[4/3] flex items-center justify-center relative border border-slate-200 dark:border-slate-700">
+                    <img src="assets/certifcates/flutter-depi.png" alt="DEPI Flutter Training Certificate" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-brand-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center text-white">
+                            <i class="fas fa-expand-alt text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="p-2.5 rounded-lg bg-brand-50 dark:bg-slate-800 text-brand-600 dark:text-brand-400 shrink-0">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base leading-tight mb-1 text-slate-800 dark:text-slate-100">DEPI Flutter Training</h3>
+                        <p class="text-brand-600 dark:text-brand-500 text-xs font-semibold mb-2">Digital Engineering Specialization</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs line-clamp-2">Advanced cross-platform implementation, handling complex clean architectures, caching, and e-commerce flows.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cert 2 -->
+            <div class="glass p-5 rounded-2xl shadow-lg hover:-translate-y-2 transition-all duration-300 border border-slate-200/50 dark:border-slate-800 group cursor-pointer" onclick="openLightbox('assets/certifcates/sprints.png')" data-aos="fade-up" data-aos-delay="100">
+                <div class="rounded-xl overflow-hidden mb-5 bg-slate-200 dark:bg-slate-800 aspect-[4/3] flex items-center justify-center relative border border-slate-200 dark:border-slate-700">
+                    <img src="assets/certifcates/sprints.png" alt="Sprints Training" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-brand-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center text-white">
+                            <i class="fas fa-expand-alt text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="p-2.5 rounded-lg bg-orange-50 dark:bg-slate-800 text-orange-600 dark:text-orange-400 shrink-0">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base leading-tight mb-1 text-slate-800 dark:text-slate-100">Sprints Technical Training</h3>
+                        <p class="text-orange-600 dark:text-orange-500 text-xs font-semibold mb-2">Sprints Cohort</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs line-clamp-2">Comprehensive software engineering, agile methodologies, and hands-on project delivery.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cert 3 -->
+            <div class="glass p-5 rounded-2xl shadow-lg hover:-translate-y-2 transition-all duration-300 border border-slate-200/50 dark:border-slate-800 group cursor-pointer" onclick="openLightbox('assets/certifcates/redhat1.png')" data-aos="fade-up" data-aos-delay="200">
+                <div class="rounded-xl overflow-hidden mb-5 bg-slate-200 dark:bg-slate-800 aspect-[4/3] flex items-center justify-center relative border border-slate-200 dark:border-slate-700">
+                    <img src="assets/certifcates/redhat1.png" alt="Red Hat System Administration" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-brand-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center text-white">
+                            <i class="fas fa-expand-alt text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="p-2.5 rounded-lg bg-red-50 dark:bg-slate-800 text-red-600 dark:text-red-400 shrink-0">
+                        <i class="fab fa-redhat"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base leading-tight mb-1 text-slate-800 dark:text-slate-100">Red Hat Administration I</h3>
+                        <p class="text-red-600 dark:text-red-500 text-xs font-semibold mb-2">Red Hat Academy</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs line-clamp-2">Foundational Linux administration, command-line operations, and system configuration.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cert 4 -->
+            <div class="glass p-5 rounded-2xl shadow-lg hover:-translate-y-2 transition-all duration-300 border border-slate-200/50 dark:border-slate-800 group cursor-pointer" onclick="openLightbox('assets/certifcates/redhat2.png')" data-aos="fade-up" data-aos-delay="300">
+                <div class="rounded-xl overflow-hidden mb-5 bg-slate-200 dark:bg-slate-800 aspect-[4/3] flex items-center justify-center relative border border-slate-200 dark:border-slate-700">
+                    <img src="assets/certifcates/redhat2.png" alt="Red Hat System Administration II" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-brand-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center text-white">
+                            <i class="fas fa-expand-alt text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="p-2.5 rounded-lg bg-red-50 dark:bg-slate-800 text-red-600 dark:text-red-400 shrink-0">
+                        <i class="fab fa-redhat"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base leading-tight mb-1 text-slate-800 dark:text-slate-100">Red Hat Administration II</h3>
+                        <p class="text-red-600 dark:text-red-500 text-xs font-semibold mb-2">Red Hat Academy</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs line-clamp-2">Advanced system administration, network management, and security configuration in enterprise Linux.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cert 5 -->
+            <div class="glass p-5 rounded-2xl shadow-lg hover:-translate-y-2 transition-all duration-300 border border-slate-200/50 dark:border-slate-800 group cursor-pointer" onclick="openLightbox('assets/certifcates/redhat3.png')" data-aos="fade-up" data-aos-delay="400">
+                <div class="rounded-xl overflow-hidden mb-5 bg-slate-200 dark:bg-slate-800 aspect-[4/3] flex items-center justify-center relative border border-slate-200 dark:border-slate-700">
+                    <img src="assets/certifcates/redhat3.png" alt="Red Hat System Administration III" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-brand-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-white/30 backdrop-blur-sm flex items-center justify-center text-white">
+                            <i class="fas fa-expand-alt text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="p-2.5 rounded-lg bg-red-50 dark:bg-slate-800 text-red-600 dark:text-red-400 shrink-0">
+                        <i class="fab fa-redhat"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base leading-tight mb-1 text-slate-800 dark:text-slate-100">Red Hat Automation</h3>
+                        <p class="text-red-600 dark:text-red-500 text-xs font-semibold mb-2">Red Hat Academy</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs line-clamp-2">Automating Linux system administration tasks with Ansible and modern deployment pipelines.</p>
+                    </div>
+                </div>
+            </div>
+
+            
+
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-md hidden flex-col items-center justify-center p-4 sm:p-8 opacity-0 transition-opacity duration-300">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 rounded-full w-12 h-12 flex items-center justify-center transition-colors">
+            <i class="fas fa-times text-xl"></i>
+        </button>
+        <div class="relative max-w-5xl w-full max-h-full flex items-center justify-center">
+            <img id="lightbox-img" src="" alt="Certificate View" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl ring-1 ring-white/10">
+        </div>
+    </div>
+
+    <section id="contact" class="py-24 bg-slate-100/50 dark:bg-slate-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold tracking-tight text-center mb-12" data-aos="fade-up">Get In <span class="text-gradient">Touch</span></h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="space-y-4" data-aos="fade-right" data-aos-delay="100">
+                    <div class="glass p-4 rounded-xl flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-brand-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider">Email</p>
+                            <a href="mailto:mohameda.ayman8@gmail.com" class="text-sm font-medium hover:underline">mohameda.ayman8@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="glass p-4 rounded-xl flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-brand-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fab fa-linkedin"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider">LinkedIn</p>
+                            <a href="https://www.linkedin.com/in/mohamed-ayman-429942290/" class="text-sm font-medium hover:underline" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/mohamed-ayman-429942290/</a>
+                        </div>
+                    </div>
+                    <div class="glass p-4 rounded-xl flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-lg bg-brand-100 dark:bg-slate-800 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider">Location</p>
+                            <p class="text-sm font-medium">Egypt</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 glass p-8 rounded-2xl shadow-sm" data-aos="fade-left" data-aos-delay="200">
+                    <form onsubmit="event.preventDefault(); alert('Message sent successfully!');" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-400 mb-1">Name</label>
+                                <input type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-400 mb-1">Email</label>
+                                <input type="email" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-400 mb-1">Message</label>
+                            <textarea rows="4" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 focus:outline-none focus:border-brand-500 transition-colors"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-xl shadow-md font-medium transition-colors">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="glass border-t border-slate-200 dark:border-slate-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-500 dark:text-slate-400">
+            <div>
+                <p class="font-bold text-slate-800 dark:text-slate-200 text-base">Mohamed Ayman Fekry</p>
+                <p class="text-xs mt-1">Building clean products with reliable architectures.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#home" class="hover:text-brand-500 transition-colors">Home</a>
+                <a href="#about" class="hover:text-brand-500 transition-colors">About</a>
+                <a href="#skills" class="hover:text-brand-500 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-brand-500 transition-colors">Projects</a>
+            </div>
+
+            <div class="flex gap-4 text-base">
+                <a href="#" class="hover:text-brand-500"><i class="fab fa-github"></i></a>
+                <a href="#" class="hover:text-brand-500"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+        <div class="text-center text-xs text-slate-400/80 mt-8">
+            &copy; 2026 Mohamed Ayman Fekry. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 p-3 rounded-full bg-brand-600 text-white shadow-xl hover:bg-brand-700 hover:-translate-y-1 transition-all z-40 hidden md:block">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // DOM Elements
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleMobileBtn = document.getElementById('theme-toggle-mobile');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeIconMobile = document.getElementById('theme-icon-mobile');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Dark/Light Theme Switching Logic
+        function updateThemeIcons() {
+            if (document.documentElement.classList.contains('dark')) {
+                themeIcon.className = 'fas fa-sun text-lg text-amber-400';
+                themeIconMobile.className = 'fas fa-sun text-amber-400';
+            } else {
+                themeIcon.className = 'fas fa-moon text-lg text-slate-600';
+                themeIconMobile.className = 'fas fa-moon text-slate-600';
+            }
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeIcons();
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        themeToggleMobileBtn.addEventListener('click', toggleTheme);
+
+        // Check system preference or cache
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        } else {
+            document.documentElement.classList.add('dark');
+        }
+        updateThemeIcons();
+
+        // Responsive Mobile Hamburger Navigation Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Auto-close menu when choosing an anchor item link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Image Carousel Scroll Control (kept for backwards compat)
+        function scrollCarousel(carouselId, direction) {
+            const carousel = document.getElementById(carouselId);
+            if(carousel) {
+                const scrollAmount = carousel.clientWidth;
+                carousel.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
+            }
+        }
+
+        // â”€â”€ Project image sets â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        const projectImages = {
+            medify: Array.from({length:26}, (_,i) => `assets/projects/Medify/${i+1}.png`),
+            hidden: Array.from({length:12}, (_,i) => `assets/projects/HiddenTreasures_app/${i+1}.png`),
+            system: Array.from({length:12}, (_,i) => `assets/projects/SystemAcademy/${i+1}.png`),
+            pos:    Array.from({length:9},  (_,i) => `assets/projects/POS/${i+1}.png`),
+        };
+        let plCurrent = 0, plImages = [];
+
+        function openProjectLightbox(project, index) {
+            plImages  = projectImages[project] || [];
+            plCurrent = index;
+            renderProjLightbox();
+            const lb = document.getElementById('proj-lightbox');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderProjLightbox() {
+            document.getElementById('proj-lightbox-img').src = plImages[plCurrent];
+            document.getElementById('proj-counter').textContent = `${plCurrent + 1} / ${plImages.length}`;
+        }
+
+        function navigateProjLightbox(dir) {
+            plCurrent = (plCurrent + dir + plImages.length) % plImages.length;
+            const img = document.getElementById('proj-lightbox-img');
+            img.style.opacity = '0';
+            img.style.transform = 'scale(0.97)';
+            setTimeout(() => {
+                renderProjLightbox();
+                img.style.opacity = '1';
+                img.style.transform = 'scale(1)';
+            }, 120);
+        }
+
+        function closeProjLightboxBtn() {
+            const lb = document.getElementById('proj-lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function closeProjLightbox(e) {
+            if (e.target === document.getElementById('proj-lightbox')) closeProjLightboxBtn();
+        }
+
+        // Keyboard navigation for project lightbox
+        document.addEventListener('keydown', (e) => {
+            const lb = document.getElementById('proj-lightbox');
+            if (!lb.classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') navigateProjLightbox(1);
+                if (e.key === 'ArrowLeft')  navigateProjLightbox(-1);
+                if (e.key === 'Escape')     closeProjLightboxBtn();
+            }
+        });
+
+        // Smooth fade transition style for lightbox image
+        const plImg = document.getElementById('proj-lightbox-img');
+        if (plImg) {
+            plImg.style.transition = 'opacity 0.12s ease, transform 0.12s ease';
+        }
+
+        // Certificate lightbox functions
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = src;
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+            setTimeout(() => lb.style.opacity = '1', 10);
+        }
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            lb.style.opacity = '0';
+            setTimeout(() => { lb.classList.remove('flex'); lb.classList.add('hidden'); }, 300);
+        }
+    </script>
+
+    <!-- External Libraries for UI Enhancements -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-engine@2/tsparticles.engine.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-basic@2/tsparticles.basic.min.js"></script>
+
+    <script>
+        // Initialize AOS (Animate on Scroll)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+        });
+
+        // Initialize Typed.js
+        if (document.getElementById('typed-text')) {
+            new Typed('#typed-text', {
+                strings: ['Software Engineer', 'Full Stack Developer', 'Cross-Platform Mobile Dev'],
+                typeSpeed: 50,
+                backSpeed: 30,
+                backDelay: 2000,
+                loop: true,
+                showCursor: true,
+                cursorChar: '|'
+            });
+        }
+
+        // Initialize tsParticles
+        async function loadParticles() {
+            await loadBasic(tsParticles);
+            await tsParticles.load("tsparticles", {
+                fpsLimit: 60,
+                interactivity: {
+                    events: {
+                        onHover: {
+                            enable: true,
+                            mode: "repulse"
+                        }
+                    },
+                    modes: {
+                        repulse: { distance: 100, duration: 0.4 }
+                    }
+                },
+                particles: {
+                    color: { value: "#3b82f6" },
+                    links: {
+                        color: "#3b82f6",
+                        distance: 150,
+                        enable: true,
+                        opacity: 0.2,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 1,
+                        direction: "none",
+                        random: false,
+                        straight: false,
+                        outModes: "out"
+                    },
+                    number: {
+                        density: { enable: true, area: 800 },
+                        value: 40
+                    },
+                    opacity: { value: 0.3 },
+                    shape: { type: "circle" },
+                    size: { value: { min: 1, max: 3 } }
+                },
+                detectRetina: true
+            });
+        }
+        loadParticles();
+
+        // Dynamic Navbar & Back to Top Logic
+        const navbar = document.getElementById('navbar');
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('nav-transparent');
+                backToTopBtn.classList.add('show');
+            } else {
+                navbar.classList.add('nav-transparent');
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
